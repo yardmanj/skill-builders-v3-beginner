@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your First AI Skill — 60 Minutes, Zero Code</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #fff; color: #2d3748; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 25px; }
+        
+        /* HERO */
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+        .hero::after {
+            content: ''; position: absolute; bottom: -50px; left: 0; right: 0; height: 100px;
+            background: #fff; clip-path: ellipse(60% 100% at 50% 100%);
+        }
+        .emoji { font-size: 4rem; margin-bottom: 20px; }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+        .hero-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 50px; font-weight: 700; margin-bottom: 25px; }
+        .hero-sub { font-size: 1.25rem; max-width: 600px; margin: 0 auto 40px; opacity: 0.95; }
+        .btn { display: inline-block; background: #ffd700; color: #2d3748; padding: 20px 50px; font-weight: 800; font-size: 1.2rem; text-decoration: none; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.3s; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        
+        /* SECTIONS */
+        .section { padding: 80px 0; }
+        .section-purple { background: #f3f0ff; }
+        .section-yellow { background: #fffbeb; }
+        
+        h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; text-align: center; }
+        
+        /* TIMELINE */
+        .timeline { position: relative; padding-left: 40px; margin: 40px 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2); border-radius: 2px;
+        }
+        .timeline-item { position: relative; margin-bottom: 40px; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .timeline-item::before {
+            content: attr(data-time); position: absolute; left: -55px; top: 50%; transform: translateY(-50%);
+            background: #667eea; color: #fff; width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;
+        }
+        .timeline-item h3 { color: #667eea; font-weight: 700; margin-bottom: 10px; }
+        
+        /* CARDS */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 40px 0; }
+        .card { background: #fff; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .card-icon { font-size: 3rem; margin-bottom: 15px; }
+        .card h3 { font-weight: 700; margin-bottom: 10px; }
+        .card p { color: #718096; font-size: 0.95rem; }
+        
+        /* QUOTE */
+        .quote { background: #fff; padding: 50px; border-radius: 20px; margin: 40px 0; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .quote-text { font-size: 1.4rem; font-style: italic; color: #4a5568; margin-bottom: 20px; }
+        .quote-author { font-weight: 700; color: #667eea; }
+        
+        /* PRICE */
+        .price-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 60px; border-radius: 25px; text-align: center; margin: 40px 0; }
+        .price-box .price { font-size: 5rem; font-weight: 800; }
+        .price-box .price span { font-size: 1.5rem; vertical-align: super; }
+        .checklist { list-style: none; margin: 30px 0; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto; }
+        .checklist li { padding: 10px 0; padding-left: 35px; position: relative; }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: #ffd700; font-weight: bold; font-size: 1.3rem; }
+        
+        /* FAQ */
+        .faq-item { background: #fff; padding: 25px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .faq-item h4 { color: #667eea; font-weight: 700; margin-bottom: 10px; }
+        
+        footer { text-align: center; padding: 50px 0; color: #a0aec0; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="emoji">🚀</div>
+            <div class="hero-badge">Humans Are The Bottleneck</div>
+            <h1>Build Your First AI Skill in 60 Minutes<br>(Even If You've Never Written Code)</h1>
+            <p class="hero-sub">The beginner-friendly blueprint that takes you from "I don't know where to start" to "It actually works!" — no coding, no confusion, just results.</p>
+            <a href="#" class="btn">Start Building — $47</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Here's Exactly What Happens</h2>
+            <div class="timeline">
+                <div class="timeline-item" data-time="0-5m">
+                    <h3>Quick Setup</h3>
+                    <p>Get OpenClaw ready with our click-by-click guide. No guessing, no "figure it out yourself."</p>
+                </div>
+                <div class="timeline-item" data-time="5-15m">
+                    <h3>Pick Your Template</h3>
+                    <p>Choose from 7 proven skill frameworks. Each includes fill-in-the-blanks instructions.</p>
+                </div>
+                <div class="timeline-item" data-time="15-35m">
+                    <h3>Connect Everything</h3>
+                    <p>Follow the exact steps to connect APIs and tools. We show you where to click and what to copy.</p>
+                </div>
+                <div class="timeline-item" data-time="35-50m">
+                    <h3>Test & Fix</h3>
+                    <p>Something breaks? Our troubleshooting guide has the fix. Most issues solved in 3 minutes.</p>
+                </div>
+                <div class="timeline-item" data-time="50-60m">
+                    <h3>Deploy & Celebrate! 🎉</h3>
+                    <p>Your skill is live and working. You did it! In 60 minutes. Without coding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-purple">
+        <div class="container">
+            <h2>What You'll Get</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">📹</div>
+                    <h3>Video Walkthrough</h3>
+                    <p>Step-by-step videos that hold your hand through every click</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>7 Skill Templates</h3>
+                    <p>Proven frameworks you just fill in the blanks</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <h3>Troubleshooting Guide</h3>
+                    <p>Every common error and the exact fix</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Beginner Community</h3>
+                    <p>Ask questions, get help, celebrate wins</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="quote">
+                <div class="quote-text">"I have zero technical background. I was convinced this would be too hard. Followed the blueprint anyway. Had my first working skill in 52 minutes. I literally shouted when it worked!"</div>
+                <div class="quote-author">— Jennifer R., Marketing Manager</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-yellow">
+        <div class="container">
+            <div class="price-box">
+                <h2 style="color: #fff; margin-bottom: 10px;">The 60-Minute Blueprint</h2>
+                <p style="opacity: 0.9; margin-bottom: 30px;">Everything you need to build your first skill today</p>
+                <div class="price"><span>$</span>47</div>
+                <p style="text-decoration: line-through; opacity: 0.7;">Regular $97</p>
+                <ul class="checklist">
+                    <li>Complete video training</li>
+                    <li>7 skill templates</li>
+                    <li>Troubleshooting bible</li>
+                    <li>Tool connection guides</li>
+                    <li>Beginner community</li>
+                </ul>
+                <a href="#" class="btn" style="background: #fff; color: #667eea;">Get Instant Access</a>
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">30-day money-back guarantee</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Common Questions</h2>
+            <div class="faq-item">
+                <h4>Do I need to know how to code?</h4>
+                <p>Nope! That's the whole point. If you can follow instructions, you can build skills.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What if I get stuck?</h4>
+                <p>Every step has troubleshooting. Plus our beginner community is there to help.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How long until my first skill works?</h4>
+                <p>Most beginners have a working skill within 60 minutes. Some do it in 30!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Questions? anthonyc@agentmail.to | © 2026 7MilesDigital</p>
+        </div>
+    </footer>
+</body>
+</html>
